@@ -1,0 +1,161 @@
+:root {
+  color-scheme: light;
+  --bg: #f4f8ff;
+  --card: #ffffff;
+  --text: #102a43;
+  --accent: #1f7aec;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Nunito", "Arial Rounded MT Bold", Arial, sans-serif;
+  background: radial-gradient(circle at top, #e7f0ff, var(--bg));
+  color: var(--text);
+}
+
+.app {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 2rem 1rem 3rem;
+}
+
+header {
+  text-align: center;
+  margin-bottom: 1rem;
+}
+
+h1 {
+  margin-bottom: 0.25rem;
+}
+
+.subtitle {
+  margin: 0;
+  color: #486581;
+}
+
+.card {
+  background: var(--card);
+  border-radius: 1rem;
+  box-shadow: 0 10px 30px rgba(16, 42, 67, 0.1);
+  padding: 1.25rem;
+  margin-top: 1rem;
+}
+
+.hidden {
+  display: none;
+}
+
+.name-row {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+}
+
+input {
+  flex: 1;
+  font-size: 1rem;
+  border: 2px solid #cbd2d9;
+  border-radius: 0.75rem;
+  padding: 0.65rem;
+}
+
+button {
+  border: none;
+  border-radius: 0.75rem;
+  padding: 0.7rem 1rem;
+  font-size: 1rem;
+  font-weight: 700;
+  background: var(--accent);
+  color: #fff;
+  cursor: pointer;
+}
+
+button:hover {
+  filter: brightness(1.05);
+}
+
+.secondary {
+  margin-top: 1rem;
+  background: #486581;
+}
+
+.welcome {
+  font-weight: 700;
+  color: #1f7aec;
+}
+
+.traffic-light {
+  width: 120px;
+  background: #243b53;
+  padding: 0.75rem;
+  border-radius: 1rem;
+  margin: 0.75rem auto;
+}
+
+.light {
+  width: 84px;
+  height: 84px;
+  border-radius: 999px;
+  margin: 0.5rem auto;
+  transition: transform 0.2s ease, filter 0.2s ease;
+  border: 3px solid #102a43;
+}
+
+.light.off {
+  filter: grayscale(0.8) brightness(0.45);
+}
+
+.light.on {
+  transform: scale(1.04);
+  filter: brightness(1.05);
+}
+
+.red {
+  background: #d64545;
+}
+
+.green {
+  background: #3abf58;
+}
+
+.buttons {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(120px, 1fr));
+  gap: 0.5rem;
+}
+
+.answer-btn {
+  min-height: 48px;
+}
+
+.feedback {
+  min-height: 1.5rem;
+  font-size: 1.1rem;
+  text-align: center;
+  font-weight: 700;
+  margin: 0.75rem 0 0;
+}
+
+.stats {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  margin-top: 0.75rem;
+  color: #334e68;
+  font-weight: 700;
+}
+
+@media (max-width: 500px) {
+  .buttons {
+    grid-template-columns: 1fr;
+  }
+
+  .name-row {
+    flex-direction: column;
+  }
+}
