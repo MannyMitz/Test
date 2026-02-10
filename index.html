@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ampel-Lernspiel für Kleinkinder</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app">
+      <header>
+        <h1>Ampel-Lernspiel</h1>
+        <p class="subtitle">Lerne sicher an der Fußgänger-Ampel zu reagieren.</p>
+      </header>
+
+      <section id="nameStep" class="card">
+        <h2>1) Wie heißt du?</h2>
+        <label for="childName">Vorname</label>
+        <div class="name-row">
+          <input id="childName" type="text" maxlength="24" placeholder="z. B. Mia" />
+          <button id="startBtn">Los geht's</button>
+        </div>
+      </section>
+
+      <section id="gameStep" class="card hidden">
+        <div class="welcome" id="welcomeText"></div>
+        <h2 id="phaseTitle">2) Farben lernen</h2>
+        <p id="instructionText">Schau auf die Ampel und tippe die richtige Farbe an.</p>
+
+        <div class="traffic-light" aria-label="Fußgänger-Ampel">
+          <div id="lightRed" class="light red off" aria-hidden="true"></div>
+          <div id="lightGreen" class="light green off" aria-hidden="true"></div>
+        </div>
+
+        <div class="buttons" id="answerButtons">
+          <button class="answer-btn" data-value="rot">Rot</button>
+          <button class="answer-btn" data-value="grün">Grün</button>
+        </div>
+
+        <p id="feedback" class="feedback" aria-live="polite"></p>
+
+        <div class="stats">
+          <span id="phaseLabel">Phase: Farben</span>
+          <span id="scoreLabel">Richtig: 0</span>
+          <span id="roundLabel">Runde: 1 / 6</span>
+        </div>
+
+        <button id="resetBtn" class="secondary">Neu starten</button>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
