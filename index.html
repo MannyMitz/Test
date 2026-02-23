@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Artikelbeschreibung Generator</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="container">
+      <h1>Artikelbeschreibung Generator</h1>
+      <p>
+        Beschreibe einen Artikel einmal und erhalte automatisch Varianten für
+        Web, Print und weitere Medien in einem gewünschten Umfang.
+      </p>
+
+      <form id="generator-form" class="card">
+        <label>
+          Artikelname
+          <input id="title" name="title" required placeholder="z. B. Urbaner Rucksack X1" />
+        </label>
+
+        <label>
+          Kategorie
+          <input id="category" name="category" required placeholder="z. B. Reisegepäck" />
+        </label>
+
+        <label>
+          Zielgruppe
+          <input id="audience" name="audience" required placeholder="z. B. Berufspendler und Vielreisende" />
+        </label>
+
+        <label>
+          Besondere Merkmale (Stichpunkte)
+          <textarea
+            id="features"
+            name="features"
+            required
+            rows="4"
+            placeholder="z. B. wasserabweisend, Laptopfach 16 Zoll, nachhaltiges Material"
+          ></textarea>
+        </label>
+
+        <label>
+          Sprachstil
+          <select id="tone" name="tone">
+            <option value="sachlich">Sachlich</option>
+            <option value="verkaufsstark">Verkaufsstark</option>
+            <option value="inspirierend">Inspirierend</option>
+          </select>
+        </label>
+
+        <fieldset>
+          <legend>Ausgabemedien</legend>
+          <div class="checkbox-grid">
+            <label><input type="checkbox" name="media" value="Webseite" checked /> Webseite</label>
+            <label><input type="checkbox" name="media" value="Print" checked /> Printmedium</label>
+            <label><input type="checkbox" name="media" value="Social Media" /> Social Media</label>
+            <label><input type="checkbox" name="media" value="Newsletter" /> Newsletter</label>
+          </div>
+        </fieldset>
+
+        <label>
+          Umfangsgruppe
+          <select id="length-group" name="length-group">
+            <option value="kurz" data-min="20" data-max="80">Kurz (20–80 Wörter)</option>
+            <option value="mittel" data-min="81" data-max="180" selected>Mittel (81–180 Wörter)</option>
+            <option value="lang" data-min="181" data-max="400">Lang (181–400 Wörter)</option>
+          </select>
+        </label>
+
+        <label>
+          Exakte Wortanzahl: <span id="word-count-label">120</span>
+          <input id="word-count" type="range" min="81" max="180" value="120" />
+        </label>
+
+        <button type="submit">Beschreibung erstellen</button>
+      </form>
+
+      <section class="card">
+        <div class="actions">
+          <h2>Ausgabe</h2>
+          <div>
+            <button id="download-text" type="button" disabled>Als Text herunterladen</button>
+            <button id="download-pdf" type="button" disabled>Als PDF herunterladen</button>
+          </div>
+        </div>
+        <pre id="output">Noch keine Ausgabe erstellt.</pre>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
